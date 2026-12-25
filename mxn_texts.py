@@ -133,8 +133,8 @@ def open_questions(ref: dict) -> str:
         "| Frage | Stand |\n|---|---|\n"
         f"| Bestes Gumbel (a, b frei) statt Normierung B | Abstand unter 0,01 ab n = {sig3(th['normal_best_gumbel']['0.01'])} statt n ≈ {sig3(th['normal_B']['0.01'])} (Normal) |\n"
         f"| Rate der Annäherung bei der Normalverteilung | Abstand·ln n liegt für n = 20 bis 10.000 zwischen {de(min(prod), 3)} und {de(max(prod), 3)} (Normierung B); ob die Rate 1/ln n oder "
-        "(ln ln n)²/ln n ist, ist numerisch nicht zu trennen (flach heißt: passt zu 1/ln n; bei Normierung A steigt Abstand·ln n weiter); die Aussage von Hall (1979) wird nach einer Zusammenfassung zitiert, nicht nach dem Original, "
-        "und ob (ln ln n)²/ln n nur zur Normierung A gehört, ist nicht geprüft. |\n"
+        "(ln ln n)²/ln n ist, ist numerisch nicht zu trennen (flach heißt: passt zu 1/ln n; bei Normierung A steigt Abstand·ln n weiter); nach Lei, Ma und Tian (arXiv 2507.09496) ist der Abstand mit den Lehrbuch-Konstanten A asymptotisch (ln ln n)²/(16e·ln n), "
+        "mit den Konstanten von Hall (1979) von der Ordnung 1/ln n, und keine Wahl der Konstanten ist schneller; für die Quantil-Konstanten B steht dort kein Satz. |\n"
         "| Schätzung aus Daten | nicht Teil dieser Seite: hier ist die Einzelverteilung bekannt und F(x)ⁿ exakt. |\n"
         "| Wiederkehrperiode | nicht Teil dieser Seite: hier nur das Block-Quantil zur Überschreitungswahrscheinlichkeit p je Block. |\n"
     )
@@ -165,9 +165,9 @@ FORMULA_BLOCKS = [
     "**Exakte Verteilung.** Bei Unabhängigkeit ist Mₙ ≤ x genau dann, wenn alle n Beobachtungen ≤ x sind:",
     r"$$P(M_n \le x) = F(x)^n$$",
     "**Normierung und Grenzgesetz.** Exponential(1): Verschiebung um ln n bei Skala 1; gleich verteilt: Skalierung mit n; Pareto-Verteilung mit $F(x) = 1 - x^{-\\alpha}$: Skalierung mit $n^{1/\\alpha}$:",
-    r"$$P(M_n - \ln n \le z) = \left(1 - \frac{e^{-z}}{n}\right)^n \longrightarrow \exp\left(-e^{-z}\right)$$",
-    r"$$P\big(n(M_n - 1) \le z\big) = \left(1 + \frac{z}{n}\right)^n \longrightarrow e^{z} \quad (z \le 0)$$",
-    r"$$P\left(\frac{M_n}{n^{1/\alpha}} \le z\right) = \left(1 - \frac{z^{-\alpha}}{n}\right)^n \longrightarrow \exp\left(-z^{-\alpha}\right) \quad (z > 0)$$",
+    r"$$P(M_n - \ln n \le z) = \left(1 - \frac{e^{-z}}{n}\right)^n \longrightarrow \exp\left(-e^{-z}\right) \quad (z \ge -\ln n)$$",
+    r"$$P\big(n(M_n - 1) \le z\big) = \left(1 + \frac{z}{n}\right)^n \longrightarrow e^{z} \quad (-n \le z \le 0)$$",
+    r"$$P\left(\frac{M_n}{n^{1/\alpha}} \le z\right) = \left(1 - \frac{z^{-\alpha}}{n}\right)^n \longrightarrow \exp\left(-z^{-\alpha}\right) \quad (z \ge n^{-1/\alpha})$$",
     "**Normalverteilung, Normierung B und A:**",
     r"$$b_n = \Phi^{-1}\!\left(1 - \tfrac{1}{n}\right), \qquad a_n = \frac{1}{n\,\varphi(b_n)}$$",
     r"$$c_n = (2 \ln n)^{-1/2}, \qquad d_n = \sqrt{2 \ln n} - \frac{\ln \ln n + \ln 4\pi}{2\sqrt{2 \ln n}}$$",
@@ -186,6 +186,7 @@ FORMULAS_OUTRO = """
 beide stehen nur in den Tests als Referenz, nicht in der App. „Weibull-Typ“ ist nicht die Weibull-Verteilung der Ausfallzeiten. „Pareto-Verteilung“ meint die Verteilung mit
 Dichte ∝ x^(−α−1) für x ≥ 1, nicht die Pareto-Front. **Pegel** heißt hier der Wert zu einer Überschreitungswahrscheinlichkeit p je Block (Block-Quantil), nicht die Wiederkehrperiode.
 
-**Quellen.** Coles (2001), *An Introduction to Statistical Modeling of Extreme Values*, Kapitel 3, die ersten drei Beispiele (S. 45 bis 52; gelesen, hier nur die Befunde, nichts wörtlich); Leadbetter u. a. (1983), Kapitel 1 und 2 (gelesen);
-Fisher und Tippett (1928) nur nach dem Abstract; Hall (1979) nur nach einer Zusammenfassung. Alles übrige ist eigene Nachrechnung in diesem Modell.
+**Quellen.** Majumdar, Pal und Schehr, arXiv 1910.10667, Abschnitt III (die drei Grenzformen; gelesen);
+Fisher und Tippett (1928), Proc. Cambridge Philos. Soc. 24, S. 180 und 187 bis 189 (gelesen); Lei, Ma und Tian, arXiv 2507.09496 (Einleitung und Sätze 1 und 2 gelesen; Hall 1979 nur nach dieser Arbeit). Alles übrige ist eigene Nachrechnung in diesem Modell.
+Lehrbücher zum Thema, hier nicht als Beleg verwendet: Coles (2001), *An Introduction to Statistical Modeling of Extreme Values*; Leadbetter u. a. (1983), *Extremes and Related Properties of Random Sequences and Processes*.
 """

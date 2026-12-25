@@ -28,7 +28,7 @@ R_MIN, R_MAX, DEFAULT_R, R_STEP = 1000, 50000, 20000, 1000
 SEED_MAX, DEFAULT_SEED = 999999, 35
 SIM_BUDGET = 2_000_000          # n·R höchstens so viele gleichverteilte Zahlen je Lauf (V10 F: rund 2 s)
 DKW_ALPHA = 0.01                # Schranke der Simulation: DKW zum Niveau 99 %
-KS_999 = 1.628                  # Kolmogorov-Quantil (99 %): Rauschen der empirischen Verteilungsfunktion 1,628/√R
+KS_999 = 1.628                  # Kolmogorov-Quantil (99 %): Rauschschranke der empirischen Verteilungsfunktion 1,628/√R
 
 # --- Experiment 2: n für den Abstand zum Grenzgesetz (exakt gerechnet) -----------------------------------------------------------------------
 N_LIM_OPTIONS = (2, 3, 5, 10, 20, 28, 100, 365, 897, 1000, 10_000, 100_000, 286_000, 1_000_000, 10 ** 8, 10 ** 10, 10 ** 12)

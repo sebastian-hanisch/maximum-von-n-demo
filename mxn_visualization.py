@@ -48,7 +48,7 @@ def build_limit(a: E.LimitAnalysis, ref: dict) -> go.Figure:
     fig.add_trace(go.Scatter(x=cur["n"], y=cur["B"], mode="lines", name="Normal, Normierung B", line=dict(color=C.COLOR_B, width=3)))
     fig.add_trace(go.Scatter(x=cur["n"], y=cur["A"], mode="lines", name="Normal, Normierung A", line=dict(color=C.COLOR_LIMIT, width=2, dash="dash")))
     fig.add_hline(y=C.KS_999 / np.sqrt(C.DEFAULT_R), line=dict(color=C.COLOR_OTHER, width=1, dash="dot"),
-                  annotation_text="Rauschen bei R = 20.000 Blöcken", annotation_position="bottom right")
+                  annotation_text="99-%-Rauschschranke bei R = 20.000 Blöcken", annotation_position="bottom right")
     pts = [("Standard", a.d_common, C.COLOR_EXACT), (f"Normal {a.norm}", a.d_sel, C.COLOR_B if a.norm == "B" else C.COLOR_LIMIT)]
     for name, d, col in pts:
         fig.add_trace(go.Scatter(x=[a.n], y=[d], mode="markers", name=f"n = {n_label(a.n)}: {name} {de(d, 5 if d < 0.001 else 4)}", marker=dict(size=12, color=col, line=dict(width=2, color="black"))))

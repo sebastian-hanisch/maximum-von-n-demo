@@ -108,14 +108,14 @@ def distance(key: str, n: float, norm: str = "B") -> float:
 
 
 def blocks_to_see(d: float) -> float:
-    """So viele simulierte Blöcke braucht man, damit der Abstand d das Rauschen 1,628/√R (Kolmogorov, 99 %) erreicht: R ≈ (1,628/d)²."""
+    """So viele simulierte Blöcke braucht man, damit der Abstand d die Rauschschranke 1,628/√R (Kolmogorov, 99 %) erreicht: R ≈ (1,628/d)²."""
     if d <= 0.0:
         return math.inf
     return (C.KS_999 / d) ** 2
 
 
 def noise_band(R: int) -> float:
-    """Rauschen der empirischen Verteilungsfunktion bei R Blöcken (Kolmogorov, 99 %): 1,628/√R."""
+    """Rauschschranke der empirischen Verteilungsfunktion bei R Blöcken (Kolmogorov, 99 %): 1,628/√R."""
     return C.KS_999 / math.sqrt(R)
 
 

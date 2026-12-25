@@ -53,8 +53,8 @@ Test in der Tabelle „Zahl → Test“ weiter unten.
    0,27067 (n = 10⁶), Grenzwert 2/e² = 0,27067. n = 1 gibt e⁻¹ = 0,3679, n = 2 gibt 0,16190256.
 4. **Normal gegen Exponential.** n = 365: Exponential (Standardnormierung) 0,00074, Normal (Normierung B) 0,0213, **Faktor 28,7**; mit den Lehrbuch-Konstanten (Normierung A) 0,0524, Faktor 70,6 gegen
    dasselbe Exponential; setzt man bei beiden das **beste Gumbel** mit freiem a und b ein (0,000140 und 0,01144), ist es der Faktor 81,5. Die drei Faktoren stellen verschiedene Normierungen gegeneinander
-   und sind nicht austauschbar. Als Ursache gilt die Randform der Einzelverteilung (Theorie, nach Hall 1979 nur aus einer Zusammenfassung); isoliert gemessen ist sie hier nicht, denn kein Experiment ändert bei gleichem Rand die Mitte oder umgekehrt.
-5. **Kleinstes n für einen Abstand unter 0,01** (dauerhaft): Exponential, Gleich, Pareto-Verteilung in Standardnormierung **n ≥ 28**, mit bestem Gumbel n ≥ 6; Normal in Normierung B **n ≥ 2,86·10⁵**, mit
+   und sind nicht austauschbar. Zur Theorie: Welcher Grenztyp gilt, hängt am Rand der Einzelverteilung (Majumdar, Pal, Schehr, arXiv 1910.10667, Abschnitt III); für die Normalverteilung ist die Annäherung nur logarithmisch schnell (Lei, Ma, Tian, arXiv 2507.09496). Die Ursache des Faktors ist hier nicht isoliert gemessen, denn kein Experiment ändert bei gleichem Rand die Mitte oder umgekehrt.
+5. **Kleinstes n für einen Abstand unter 0,01** (dauerhaft): Exponential, Gleich, Pareto-Verteilung in Standardnormierung **n ≥ 28** (beim Exponential mit bestem Gumbel n ≥ 6; für Gleich und Pareto ist kein bestes Gumbel gemessen, ihr Grenzgesetz ist kein Gumbel); Normal in Normierung B **n ≥ 2,86·10⁵**, mit
    bestem Gumbel n ≥ 897; Normierung A erreicht 0,01 bis n = 10³⁰ nicht. Unter 0,05 liegt Normierung A erstmals bei n = 4, dauerhaft ab n = 622.
 6. **Normierung A ist nicht monoton:** der Abstand steigt von n = 4 (0,0487) bis n = 17 (0,0657) und fällt danach (13 Anstiege im Gitter n = 2 bis 3.000). Normierung B und die Standardnormierung des
    Exponentials fallen auf den geprüften Gittern streng.
@@ -62,7 +62,7 @@ Test in der Tabelle „Zahl → Test“ weiter unten.
    4,272 (+0,239); die wahre Überschreitungswahrscheinlichkeit am Gumbel-B-Wert ist 0,0035 statt 0,01. n = 24, p = 0,001: Gumbel B +1,028. Bei p = 0,01 liegt Gumbel A zwischen +0,059 und +0,274 und
    Gumbel B zwischen +0,131 und +0,543 (n = 24, 365, 8.760). Die beste GEV mit freiem ξ (ξ̂ = −0,086) liegt bei n = 365, p = 0,01 um −0,020 daneben. **Die Langsamkeit betrifft vor allem „ξ = 0 festhalten“,
    weniger „eine GEV anpassen“:** die beste GEV hat schon bei n = 2 einen Abstand von 0,00365 (ξ̂ = −0,242) und bei n = 365 von 0,00088. In den Einstellungen der App (n bis 8.760, p = 0,1 bis 0,0001) liegt die beste GEV näher am exakten Pegel als die drei Gumbel-Verfahren, bei p = 0,01 und n ≥ 20 um höchstens 0,06 daneben, im Tail (p = 0,0001) um 0,075 bis 0,375 (n ≥ 20). Das gilt für die beste Anpassung an die exakte Verteilung, nicht für Schätzungen aus Daten.
-8. **Wie viele Blöcke braucht man, um den Abstand zu sehen?** Das Rauschen liegt bei 1,628/√R (Kolmogorov, 99 %), der Abstand erreicht diese Schranke bei R ≈ (1,628/Abstand)²: bei n = 365 für Exponential
+8. **Wie viele Blöcke braucht man, um den Abstand zu sehen?** Reines Rauschen bleibt in 99 % der Läufe unter der Schranke 1,628/√R (Kolmogorov; im Mittel liegt es bei 0,8687/√R), der Abstand erreicht diese Schranke bei R ≈ (1,628/Abstand)²: bei n = 365 für Exponential
    rund 4,8 Millionen Blöcke, für Normal (Normierung B) rund 5.800. „Sichtbar“ ist das nur im Mittel: bei diesem R lag der Abstand in einer eigenen Probe (unabhängiger Zufallsstrom, nicht im Test) in 788 von 1.000 Läufen (Normal) bzw. 31 von 40 Läufen (Exponential) über der Schranke, bei doppeltem R in allen Läufen. Gemessen bei n = 365, R = 20.000, 30 Zufalls-Seeds: Exponential mittlerer Abstand zum Gumbel-Gesetz 0,00580 (Rauschen), über der Schranke
    in 0 von 30 Läufen; Normal 0,02299, über der Schranke in 30 von 30. Der Abstand wird deshalb gerechnet, nicht simuliert.
 9. **Exponential-Momente:** E[Mₙ] = Hₙ = 3,59774 (n = 20, Bruch 55.835.135/15.519.504) gegen ln n + γ = 3,57295; Var[Mₙ] = Σ 1/k² = 1,59616 gegen π²/6 = 1,64493. Würfel: E[M₂] = 161/36 = 4,47
@@ -93,7 +93,7 @@ Test in der Tabelle „Zahl → Test“ weiter unten.
 * „Strikt fallend“ gilt nur für Exponential/Gleich/Pareto-Verteilung (n = 1 bis 2.000) und Normierung B (Gitter log₁₀ n = 0,7 bis 12 in Schritten 0,1) und ist kein Beweis; für Normierung A gilt es nicht.
 * Die Schwellen-n der Normalverteilung haben die Auflösung des Gitters (rund 10⁻⁸ im Abstand, am Schwellenwert 0,01 (Normal, Normierung B) höchstens einige Einheiten in n, bei 2,86·10⁵ ohne Folge für die genannten drei Stellen).
 * Zufallsergebnisse sind **Bänder, kein Test auf das letzte Bit** (`log` und `erfc` können sich je Plattform im letzten Bit unterscheiden); die Bänder sind unter Windows gemessen.
-* **Rate der Annäherung:** ob die Rate 1/ln n oder (ln ln n)²/ln n ist, ist numerisch nicht trennbar. Bei Normierung B ist Abstand·ln n über n = 20 bis 10.000 flach (Tabelle „Was bleibt offen?“), was zu 1/ln n passt; bei Normierung A steigt es langsam weiter (n = 365 bis 10³⁰). Die Aussage von Hall (1979) wird nach einer Zusammenfassung zitiert, nicht nach dem Original; ob (ln ln n)²/ln n nur zur Normierung A gehört, ist nicht geprüft.
+* **Rate der Annäherung:** ob die Rate 1/ln n oder (ln ln n)²/ln n ist, ist numerisch nicht trennbar. Bei Normierung B ist Abstand·ln n über n = 20 bis 10.000 flach (Tabelle „Was bleibt offen?“), was zu 1/ln n passt; bei Normierung A steigt es langsam weiter (n = 365 bis 10³⁰). Bewiesen ist laut Lei, Ma und Tian (arXiv 2507.09496): Mit den Lehrbuch-Konstanten (Normierung A) ist der Abstand asymptotisch (ln ln n)²/(16e·ln n) (Satz 1); mit den Konstanten von Hall (1979) ist er von der Ordnung 1/ln n, und keine Wahl der Konstanten ist schneller (Einleitung, nach Hall). Für die Quantil-Konstanten B steht dort kein Satz.
 * Keine Aussage über den Nutzen einer Schätzung in Logistik, Lager oder Hafen; alle Verteilungen sind ausgedacht.
 
 ## 🚧 Bewusst nicht enthalten / nicht gemessen
@@ -102,15 +102,15 @@ Test in der Tabelle „Zahl → Test“ weiter unten.
 * **Linux-Lauf der Bänder** (Umkehrfunktionen im letzten Bit) und **Laufzeit in Streamlit Cloud**: nicht gemessen (nur Windows, lokal).
 * **Pareto-Verteilung mit α ≠ 1,5; 2; 4:** nicht simuliert; der exakte Abstand ist für jedes α derselbe (Substitution).
 * **Normal für n > 10¹²** und Normierung A jenseits 10³⁰: nicht gerechnet.
-* **Grundlagen-Eintrag** „Maximum von n unabhängigen Werten“ und Erklärseite: nicht gebaut (Website-Einbindung steht aus); der Expander „💬 In einfachen Worten“ fehlt deshalb.
+* **Grundlagen-Eintrag** „Maximum von n unabhängigen Werten“ und Erklärseite: noch nicht veröffentlicht; der Expander „💬 In einfachen Worten“ fehlt deshalb.
 * **Echter Browser:** nicht geprüft; die Oberfläche ist nur mit AppTest und den Layout-Tests geprüft (Abschnitt „Verifikation“).
 
-## Quellen (Stufe)
+## Quellen
 
-* Coles, S. (2001), *An Introduction to Statistical Modeling of Extreme Values*, Springer, Gleichung 3.1, Beispiele 3.1 bis 3.3, S. 45 bis 52: **gelesen** (W), anhand einer Kopie von einer Mitarbeiter-Seite
-  mit unklaren Weitergaberechten; hier nur Befunde und Fundstellen, nichts wörtlich (Test `tests/test_literatur_maximum.py`).
-* Leadbetter, Lindgren, Rootzén (1983), *Extremes and Related Properties of Random Sequences and Processes*, Kapitel 1.4, 1.7, 2.4: **gelesen** (W), gleiche Einschränkung.
-* Fisher, Tippett (1928): **nur Abstract** (A), Original nicht gelesen. Hall (1979): **nur nach einer Zusammenfassung**, ungeprüft. Gnedenko (1943), Jenkinson (1955): nicht gelesen, nicht verwendet.
+* Fisher, R. A., Tippett, L. H. C. (1928), *Limiting forms of the frequency distribution of the largest or smallest member of a sample*, Proc. Cambridge Philos. Soc. 24, 180–190: **gelesen** S. 180 und 187 bis 189 (Nachdruck im Archiv der Universität Adelaide): drei Grenzformen, sehr langsame Annäherung bei der Normalverteilung, eine „vorletzte“ Form als Näherung dazwischen.
+* Majumdar, S. N., Pal, A., Schehr, G., *Extreme value statistics of correlated random variables: a pedagogical review*, arXiv 1910.10667: **gelesen** Abschnitt III: die drei Grenzformen (Fréchet, Gumbel, Weibull) je nach Rand der Einzelverteilung, für die Exponentialverteilung die Verschiebung ln n bei Skala 1.
+* Lei, L., Ma, Y., Tian, B., *Revisit on the convergence rate of normal extremes*, arXiv 2507.09496: **gelesen** Einleitung und Sätze 1 und 2; die Aussagen von Hall (1979, *J. Appl. Probab.* 16, 433–439) sind nur nach dieser Arbeit wiedergegeben.
+* Lehrbücher zum Thema, hier nicht als Beleg verwendet: Coles, S. (2001), *An Introduction to Statistical Modeling of Extreme Values*, Springer; Leadbetter, M. R., Lindgren, G., Rootzén, H. (1983), *Extremes and Related Properties of Random Sequences and Processes*, Springer.
 * **Keine Neuheit:** alles Lehrbuch; neu ist nur die Vorführbarkeit mit Zähleinheit, die exakte Tabelle der Schwellen-n und die Rechnung, wie viele Blöcke man braucht, um den Abstand zu sehen.
   Befunde ohne Quelle sind eigene Nachrechnung in diesem Modell.
 
