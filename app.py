@@ -58,6 +58,17 @@ with st.container(key="kopf"):
     st.title("📈 Das Größte von n: wie sich ein Maximum verteilt")
 st.markdown(T.INTRO)
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/groesste-von-n-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wer für das Schlimmste plant, braucht nicht den üblichen Wert, sondern den **größten** von vielen. Dieser größte Wert hat eine eigene Verteilung: Er rückt nach oben, je mehr Werte man sammelt, weil dafür nur ein einziger hoch ausfallen muss. Fachleute nutzen oft eine Abkürzung, eine Standardform, der sich diese Verteilung bei vielen Werten nähert. Die Demo rechnet genau, spielt das Ganze mit Zufallszahlen nach und zeigt, wie weit die Abkürzung danebenliegt. Bei manchen Arten von Zufall ist das wenig, bei der Glockenkurve mehr. Alle Verteilungen sind ausgedacht und die Werte beeinflussen sich nicht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/groesste-von-n-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Maximum von n", expanded=True):
     st.markdown(T.HOW_IT_WORKS)
 
@@ -188,6 +199,24 @@ st.markdown(T.ASSUMPTIONS)
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/groesste-von-n-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind $n$ unabhängige Werte aus einer bekannten Verteilung $F$. Gesucht ist die Verteilung ihres Größten $M_n$, sein Abstand zum Grenzgesetz und der Pegel zur Überschreitungswahrscheinlichkeit $p$ je Block.
+
+| Symbol | Bedeutung |
+|---|---|
+| $n$ | Zahl der Werte je Block |
+| $F$ | Verteilungsfunktion eines einzelnen Werts |
+| $M_n$ | der größte der $n$ Werte |
+| $\xi$ | Formzahl: sagt, zu welchem der drei Typen das Grenzgesetz gehört |
+| $\Delta_n$ | größter Unterschied zwischen der Verteilung des normierten Größten und dem Grenzgesetz |
+| $p$ | Überschreitungswahrscheinlichkeit je Block; $x_p$ der Pegel dazu |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/groesste-von-n-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(T.FORMULAS_INTRO)
     st.markdown(T.SYMBOLS)
     for block in T.FORMULA_BLOCKS:
